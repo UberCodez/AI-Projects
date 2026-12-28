@@ -16,23 +16,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Update repository from GitHub
-        env:
-          CPANEL_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
-        run: |
-          curl --fail-with-body --silent --show-error \
-            -H "Authorization: cpanel emenceco:${CPANEL_TOKEN}" \
-            --get \
-            --data-urlencode "repository_root=/home/emenceco/repositories/AI-Projects" \
-            --data-urlencode "branch=main" \
-            "https://ssdlinux36.accuwebhosting.com:2083/execute/VersionControl/update"
+      - name: Get latest code
+        uses: actions/checkout@v4
 
-      - name: Deploy website
-        env:
-          CPANEL_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
-        run: |
-          curl --fail-with-body --silent --show-error \
-            -H "Authorization: cpanel emenceco:${CPANEL_TOKEN}" \
-            --get \
-            --data-urlencode "repository_root=/home/emenceco/repositories/AI-Projects" \
-            "https://ssdlinux36.accuwebhosting.com:2083/execute/VersionControlDeployment/create"
+      - name: Deploy Everventure using FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./Everventure/
+          server-dir: ./
+          timeout: 60000
