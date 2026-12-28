@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/emenceco/public_html/everventure/
+    - /bin/mkdir -p "$DEPLOYPATH"
+    - /bin/cp Everventure/index.html "$DEPLOYPATH"
