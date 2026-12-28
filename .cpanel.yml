@@ -4,3 +4,4 @@ deployment:
     - export DEPLOYPATH=/home/emenceco/public_html/everventure/
     - /bin/mkdir -p "$DEPLOYPATH"
     - /bin/cp Everventure/index.html "$DEPLOYPATH"
+    - /bin/cp Everventure/journey.html "$DEPLOYPATH"
